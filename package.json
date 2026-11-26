@@ -6,6 +6,17 @@
   "scripts": {
     "dev": "node src/server.js",
     "build": "node src/build.js",
-    "preview": "node src/server.js --dist"
+    "preview": "node src/server.js --dist",
+    "optimize:images": "node src/optimize-images.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

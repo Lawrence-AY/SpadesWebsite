@@ -2,6 +2,10 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEnvFile } from 'node:process';
+import contactHandler from './contact.js';
+
+try { loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 const root = process.argv.includes('--dist') ? join(sourceRoot, 'dist') : sourceRoot;
@@ -15,12 +19,14 @@ const types = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
 
 const server = createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  if (pathname === '/api/contact') return contactHandler(request, response);
   const requested = pathname === '/' ? 'index.html'
     : pathname === '/favicon.ico' ? 'Logo.png'
       : pathname.replace(/^\/+/, '');
